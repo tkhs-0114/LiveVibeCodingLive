@@ -20,4 +20,4 @@ services:
       - "${MASTER_SERVER_WEB_PORT}:80"
       - "${MASTER_SERVER_WEB_SSL_PORT}:443"
     volumes:
-      - ../WebClient/dist:/usr/share/nginx/html
+      - ../WebClient:/usr/share/nginx/html
