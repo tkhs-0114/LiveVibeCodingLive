@@ -1,0 +1,14 @@
+services:
+  mediamtx:
+    image: bluenviron/mediamtx:latest
+    container_name: mediamtx
+    restart: always
+    ports:
+      - "1935:1935"       # RTMP (OBSからの配信用)
+      - "8888:8888"       # HLS用
+      - "8889:8889"       # WebRTC HTTP
+      - "8189:8189/udp"   # WebRTC UDP
+      - "8189:8189"       # WebRTC TCP
+    environment:
+      - MTX_PROTOCOLS=tcp
+      - MTX_WEBRTCADDITIONALHOSTS=150.89.236.119 # ここにUbuntuサーバーのIPアドレスを入力してください

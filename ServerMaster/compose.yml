@@ -1,0 +1,23 @@
+services:
+  mediamtx:
+    image: bluenviron/mediamtx:latest
+    container_name: mediamtx
+    restart: always
+    ports:
+      - "1935:1935" # RTMP (OBSからの配信用)
+      - "8889:8889" # WebRTC HTTP (mediamtxプレイヤー・WHEPシグナリング)
+      - "8189:8189/udp" # WebRTC UDP (メディアトラフィック)
+      - "8189:8189" # WebRTC TCP (メディアトラフィック)
+    environment:
+      - MTX_PROTOCOLS=tcp
+      - MTX_WEBRTCADDITIONALHOSTS=${MASTER_SERVER_IP}
+
+  web:
+    build:
+      context: ..
+      dockerfile: ServerMaster/dockerfile
+    ports:
+      - "${MASTER_SERVER_WEB_PORT}:80"
+      - "${MASTER_SERVER_WEB_SSL_PORT}:443"
+    volumes:
+      - ../WebClient/dist:/usr/share/nginx/html
