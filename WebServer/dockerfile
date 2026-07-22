@@ -1,0 +1,23 @@
+FROM python:3.14-slim
+
+# uvバイナリを公式イメージから取得
+COPY --from=ghcr.io/astral-sh/uv:latest /uv /uvx /bin/
+
+ENV UV_COMPILE_BYTECODE=1 \
+    UV_LINK_MODE=copy \
+    UV_PROJECT_ENVIRONMENT=/app/.venv \
+    PATH="/app/.venv/bin:$PATH"
+
+WORKDIR /app
+
+# 依存関係のみ先にインストールしてレイヤーキャッシュを効かせる
+COPY WebServer/pyproject.toml WebServer/uv.lock ./
+RUN uv sync --locked --no-install-project --no-dev
+
+# アプリ本体をコピーしてインストール
+COPY WebServer/main.py ./
+RUN uv sync --locked --no-dev
+
+EXPOSE 8000
+
+CMD ["uv", "run", "uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]

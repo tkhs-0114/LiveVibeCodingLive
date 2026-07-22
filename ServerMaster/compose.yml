@@ -12,7 +12,7 @@ services:
       - MTX_PROTOCOLS=tcp
       - MTX_WEBRTCADDITIONALHOSTS=${MASTER_SERVER_IP}
 
-  web:
+  nginx:
     build:
       context: ..
       dockerfile: ServerMaster/dockerfile
@@ -21,3 +21,13 @@ services:
       - "${MASTER_SERVER_WEB_SSL_PORT}:443"
     volumes:
       - ../WebClient:/usr/share/nginx/html
+    depends_on:
+      - api
+
+  api:
+    build:
+      context: ..
+      dockerfile: WebServer/dockerfile
+    expose:
+      - "8000"
+    restart: always
