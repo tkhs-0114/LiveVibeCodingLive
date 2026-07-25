@@ -1,6 +1,6 @@
 master/up:
 	echo "Starting master container..."
-	docker compose -f ServerMaster/compose.yml --env-file .env up --build
+	docker compose -f ServerMaster/compose.yml --env-file .env up -d
 
 master/down:
 	echo "Stopping master container..."
@@ -8,11 +8,19 @@ master/down:
 
 master/build:
 	echo "Building master container..."
-	cd WebClient && npm run build
+	docker compose -f ServerMaster/compose.yml --env-file .env build
 
 master/ps:
 	echo "Listing master container processes..."
 	docker compose -f ServerMaster/compose.yml --env-file .env ps
+
+master/logs:
+	echo "Listing master container processes..."
+	docker compose -f ServerMaster/compose.yml --env-file .env logs
+
+master/downV:
+	echo "Stopping master container..."
+	docker compose -f ServerMaster/compose.yml --env-file .env down -v
 
 slave/up:
 	echo "Starting slave container..."

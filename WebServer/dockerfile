@@ -16,6 +16,7 @@ RUN uv sync --locked --no-install-project --no-dev
 
 # アプリ本体をコピーしてインストール
 COPY WebServer/main.py ./
+COPY WebServer/src ./src
 RUN uv sync --locked --no-dev
 
 EXPOSE 8000
