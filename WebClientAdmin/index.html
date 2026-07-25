@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LiveVibeCodingLive -admin-</title>
+    <meta
+      name="description"
+      content="大阪工業大学オープンキャンパスで実施するLiveVibeCodingLiveで使用する配信アプリ"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main>
+      <iframe src="/stream/live/mystream" class="video-iframe"></iframe>
+
+      <div>
+        コメント欄
+        <textarea
+          id="comment-input"
+          rows="3"
+          placeholder="コメントを入力..."
+        ></textarea>
+        <button id="comment-submit">送信</button>
+        <ul id="comment-list"></ul>
+      </div>
+    </main>
+
+    <footer>
+      <p>&copy; 2026 tkhs-0114</p>
+    </footer>
+
+    <script src="main.js"></script>
+  </body>
+</html>

@@ -21,6 +21,7 @@ services:
       - "${MASTER_SERVER_WEB_SSL_PORT}:443"
     volumes:
       - ../WebClient:/usr/share/nginx/html
+      - ../WebClientAdmin:/usr/share/nginx/html/admin
     depends_on:
       - api
 

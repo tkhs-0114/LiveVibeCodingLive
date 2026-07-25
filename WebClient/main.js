@@ -11,6 +11,7 @@ const commentSubmit = document.getElementById("comment-submit");
  */
 function renderComments(comments) {
   commentList.innerHTML = "";
+  comments.reverse();
   for (const comment of comments) {
     const li = document.createElement("li");
     li.textContent = comment.content;
