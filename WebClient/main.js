@@ -1,5 +1,6 @@
 const API_BASE = "/api";
 const POLLING_INTERVAL_MS = 1000;
+const LIVE_ID = 1;
 
 const commentList = document.getElementById("comment-list");
 const commentInput = document.getElementById("comment-input");
@@ -22,7 +23,7 @@ function renderComments(comments) {
 /** GET /api/comments を叩いて一覧を最新化する */
 async function fetchComments() {
   try {
-    const res = await fetch(`${API_BASE}/comments`);
+    const res = await fetch(`${API_BASE}/comments?live=${LIVE_ID}`);
     if (!res.ok) {
       return;
     }
@@ -44,7 +45,7 @@ async function submitComment() {
     const res = await fetch(`${API_BASE}/comments`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ content }),
+      body: JSON.stringify({ content, live: LIVE_ID }),
     });
     if (!res.ok) {
       return;

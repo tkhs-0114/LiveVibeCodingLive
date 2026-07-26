@@ -9,6 +9,7 @@ class CommentCreate(BaseModel):
     content: str = Field(min_length=1, max_length=500)
     user: str = Field(default="default", max_length=100)
     amount: int = Field(default=0)
+    live: int = Field(default=1)
 
 
 class CommentOut(BaseModel):
@@ -16,6 +17,21 @@ class CommentOut(BaseModel):
     content: str
     user: str
     amount: int
+    live: int
     created_at: datetime
+
+    model_config = {"from_attributes": True}
+
+
+class LikeOut(BaseModel):
+    live: int
+    count: int
+
+    model_config = {"from_attributes": True}
+
+
+class SubscriberOut(BaseModel):
+    live: int
+    count: int
 
     model_config = {"from_attributes": True}

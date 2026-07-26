@@ -16,7 +16,7 @@ master/ps:
 
 master/logs:
 	echo "Listing master container processes..."
-	docker compose -f ServerMaster/compose.yml --env-file .env logs
+	docker compose -f ServerMaster/compose.yml --env-file .env logs -f
 
 master/downV:
 	echo "Stopping master container..."
